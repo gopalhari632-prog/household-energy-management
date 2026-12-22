@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Energy Monitor</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="energy.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><span class="eyebrow">HOUSEHOLD ENERGY MANAGEMENT</span><h1>Home Energy Monitor</h1><p>Track daily units, estimate your electricity cost, and understand your usage.</p></div></header>
+<main class="wrap">
+<div class="notice" id="notice" role="status"></div>
+<section class="cards" aria-label="Energy summary">
+<div class="card"><span>Recorded consumption</span><strong id="total">—</strong><small id="period">—</small></div>
+<div class="card"><span>Average per logged day</span><strong id="average">—</strong><small>Most recent 7 readings</small></div>
+<div class="card"><span>30-day projection</span><strong id="projection">—</strong><small>Average × 30, assuming similar usage</small></div>
+<div class="card"><span>Projected energy cost</span><strong id="cost">—</strong><small id="budget-status">—</small></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>Daily consumption</h2><p class="muted">Last 14 recorded days · kWh (units)</p><div id="chart" class="chart"></div>
+<p class="muted" id="chart-message"></p></section>
+<section class="panel"><h2>Set cost assumptions</h2><form id="settings"><label>Electricity rate (₹ per kWh)<input id="rate" type="number" min="0" max="1000" step="0.01" required></label><label>30-day energy budget (₹)<input id="budget" type="number" min="0" max="1000000" step="0.01" required></label><button>Update estimates</button></form><p class="muted">Flat-rate estimate only; excludes taxes, fixed charges and tiered tariffs.</p><output id="settings-result" role="status"></output></section>
+<section class="panel"><h2>Log electricity usage</h2><form id="reading"><label>Date<input id="date" type="date" required></label><label>Energy used that day (kWh)<input id="kwh" type="number" min="0" max="10000" step="0.01" placeholder="e.g. 5.2" required></label><button>Add / update reading</button></form><output id="reading-result" role="status"></output><p class="muted">Use the difference between two daily meter readings, not the cumulative meter number. An existing date is updated rather than duplicated.</p></section>
+<section class="panel"><h2>Appliance calculator</h2><form id="appliance"><label>Appliance wattage (W)<input id="watts" type="number" min="0" max="50000" step="1" value="1000" required></label><label>Hours used per day<input id="hours" type="number" min="0" max="24" step="0.1" value="1" required></label><button>Estimate appliance usage</button></form><output id="appliance-result" role="status"></output><p class="muted">Estimate only: wattage can vary during operation. This calculator does not add usage to your daily log.</p></section>
+</div>
+<section class="panel"><div class="section-head"><div><h2>Reading history</h2><p class="muted">Demo entries are fictional. Data stays in your browser.</p></div><div class="actions"><button id="export" class="secondary">Export CSV</button><button id="clear" class="secondary">Clear readings</button><button id="sample" class="secondary">Load sample</button></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Energy (kWh)</th><th>Estimated cost</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><footer class="wrap">Educational prototype · no smart-meter integration · no external data collection</footer>
+</body></html>

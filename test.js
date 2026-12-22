@@ -1,0 +1,20 @@
+// Optional: run with Node.js using "node test.js". No dependencies.
+const assert=require('node:assert/strict');
+const E=require('./energy.js');
+assert.equal(E.validDate('2026-02-30'),false);
+assert.equal(E.validDate('2024-02-29'),true);
+assert.throws(()=>E.reading('2026-12-01',-1));
+assert.throws(()=>E.reading('2026-12-01',Infinity));
+let rows=E.upsert([], '2026-12-02', 5);
+rows=E.upsert(rows,'2026-12-01',3);
+rows=E.upsert(rows,'2026-12-02',7);
+assert.deepEqual(rows,[{date:'2026-12-01',kwh:3},{date:'2026-12-02',kwh:7}]);
+assert.deepEqual(E.summary(rows,7),{total:10,count:2,average:5,projection:150,cost:1050});
+assert.equal(E.summary([],7).projection,null);
+assert.equal(E.summary([{date:'2026-12-01',kwh:0}],7).cost,0);
+const many=Array.from({length:9},(_,i)=>({date:'2026-12-0'+(i+1),kwh:i+1}));
+assert.equal(E.summary(many,7).average,6);
+assert.deepEqual(E.appliance(1000,2,7),{daily:2,monthly:60,cost:420});
+assert.throws(()=>E.appliance(1000,25,7));
+assert.match(E.csv(rows,7),/2026-12-02,7.00,49.00/);
+console.log('All energy calculation tests passed.');
